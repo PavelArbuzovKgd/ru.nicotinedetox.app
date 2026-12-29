@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Nicotine Detox // Vice Edition</title>
+<style>
+@import url('https://googleapis.com');
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;font-family:'Montserrat',system-ui,sans-serif;color:#f8f9fa;
+  display:flex;justify-content:center;
+  padding:calc(12px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));
+  min-height:100dvh;background-color:#09090d;
+  background-image:
+    radial-gradient(circle at 85% 10%, rgba(255,42,133,0.16), transparent 40%),
+    radial-gradient(circle at 15% 90%, rgba(0,240,255,0.12), transparent 40%),
+    linear-gradient(45deg,#101118 25%,transparent 25%),
+    linear-gradient(-45deg,#101118 25%,transparent 25%),
+    linear-gradient(45deg,transparent 75%,#101118 75%),
+    linear-gradient(-45deg,transparent 75%,#101118 75%);
+  background-size:100% 100%,100% 100%,12px 12px,12px 12px,12px 12px,12px 12px;
+}
+#root{width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.hbtns{display:flex;gap:5px;min-width:74px}
+.ibtn{height:34px;min-width:34px;padding:0 6px;border-radius:8px;border:1px solid #2b2d3c;background:rgba(20,21,30,0.9);color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.tbox{text-align:center;flex:1;overflow:hidden}
+.tmain{font-family:'Chakra Petch',sans-serif;font-style:italic;font-size:clamp(16px,4.8vw,20px);font-weight:700;margin:0;text-transform:uppercase;letter-spacing:0.5px;background:linear-gradient(90deg,#ff2a85,#ff8a00,#00f0ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap}
+.tsub{font-size:9px;color:#00f0ff;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+.rule-box{background:rgba(0,240,255,0.08);border:1px solid rgba(0,240,255,0.35);border-radius:10px;padding:8px 10px;margin-bottom:10px;font-size:11px;color:#e0f7fa;font-weight:600;line-height:1.35}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.scard{background:#12131c;border:1px solid #282a3a;border-top:2px solid #ff2a85;border-radius:10px;padding:8px 4px;text-align:center}
+.slbl{font-size:9px;color:#8e95a8;text-transform:uppercase;letter-spacing:0.5px;font-weight:700}
+.sval{font-family:'Chakra Petch',sans-serif;font-size:16px;font-weight:700;margin-top:2px}
+.xpbox{background:#12131c;border:1px solid #282a3a;border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.track{height:6px;background:#1f2130;border-radius:4px;overflow:hidden;margin-top:5px}
+.fill{height:100%;background:linear-gradient(90deg,#ff2a85,#00f0ff);transition:width .3s}
+.card{background:rgba(18,19,28,0.97);border:1px solid #2a2d3f;border-radius:16px;padding:16px 14px;text-align:center;box-shadow:0 12px 35px rgba(0,0,0,0.65)}
+.sign{width:96px;height:96px;border-radius:50%;border:8px solid #ff2a85;margin:10px auto 12px;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 0 24px rgba(255,42,133,0.45);transition:.3s}
+.sign::after{content:"";position:absolute;width:105%;height:8px;background:#ff2a85;transform:rotate(-45deg);transition:.3s}
+.sign.ok{border-color:#00f0ff;box-shadow:0 0 24px rgba(0,240,255,0.4)}
+.sign.ok::after{background:#00f0ff;opacity:.25}
+.tmr{font-family:'Chakra Petch',sans-serif;font-size:clamp(32px,9vw,40px);font-weight:700;font-variant-numeric:tabular-nums;margin:4px 0;letter-spacing:1px}
+.dsc{font-size:12px;color:#9aa1b5;line-height:1.4;margin-bottom:12px}
+.btn{width:100%;padding:13px 10px;border-radius:10px;border:none;font-family:'Chakra Petch',sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;cursor:pointer;margin-bottom:8px}
+.btn:active{transform:scale(.98)}
+.bred{background:linear-gradient(90deg,#ff2a85,#ff5500);color:#fff}
+.bgrn{background:linear-gradient(90deg,#00f0ff,#00ff88);color:#061218}
+.bblu{background:linear-gradient(90deg,#7000ff,#00d2ff);color:#fff}
+.bgold{background:linear-gradient(90deg,#ff8a00,#ffd000);color:#140d00}
+.bdrk{background:#1b1d29;color:#e2e6f0;border:1px solid #2f3346}
+.bsm{padding:9px;font-size:11px;border-radius:8px;margin-bottom:6px}
+.inp{width:100%;padding:11px;border-radius:10px;border:1px solid #2e3246;background:#090a0f;color:#fff;font-family:'Chakra Petch',sans-serif;font-size:18px;margin:6px 0 12px;text-align:center}
+.mood{width:100%;height:12px;border-radius:6px;background:linear-gradient(90deg,#00ff88,#ffea00,#ff2a85);margin:14px 0;-webkit-appearance:none}
+.modal{position:fixed;inset:0;background:rgba(5,6,10,.92);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.mcard{background:#141620;border:1px solid #ff2a85;border-radius:16px;padding:20px;width:100%;max-width:360px;text-align:center}
+.row{display:flex;gap:8px;margin-top:10px}
+.breath{width:76px;height:76px;border-radius:50%;background:radial-gradient(circle,#00f0ff,#7000ff);margin:16px auto;animation:pls 8s infinite ease-in-out}
+@keyframes pls{0%,100%{transform:scale(.75);opacity:.5}50%{transform:scale(1.3);opacity:1}}
+.dev{background:#0e1017;border:1px dashed #34384c;border-radius:10px;padding:8px;margin-top:4px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const STORE_URL = "ru.nicotinedetox.app";
+const DONATE_URL = "https://boosty.to/nicotine_detox/donate";
+const TG_BOT_TOKEN = "8854738076:AAF8rlahxBzQFfjKu9D9TnfUh7Fs3LFcROc"; // Вставьте токен бота @BotFather
+const TG_CHAT_ID = "1831244552";   // Вставьте ваш Telegram ID
+
+const KEY = "nd_vice_v1";
+const LANGS = ["ru", "en", "de", "fr"];
+
+const I18N = {
+  ru: {
+    appTitle: "Никотиновый Детокс",
+    rule: "ГЛАВНОЕ ПРАВИЛО: Хочешь курить — открой приложение, а дальше решишь!",
+    info18: "18+ • Важная информация",
+    discTxt: "Приложение носит информационный и мотивационный характер и не заменяет консультацию врача. Данные хранятся только локально на устройстве.",
+    accept18: "Мне есть 18 лет, принимаю",
+    welcome: "Добро пожаловать",
+    calibDesc: "Первые 2 дня (остаток сегодня + завтрашние сутки) приложение замеряет вашу реальную норму без запретов.",
+    packPrice: "Стоимость пачки:",
+    startCalib: "Начать калибровку",
+    calibTitle: "Калибровка привычки",
+    calibD1: "Калибровка: День 1 из 2",
+    calibD2: "Калибровка: День 2 из 2",
+    recorded: "Зафиксировано сигарет: ",
+    smokedCalib: "Я покурил",
+    wantSmoke: "Я хочу покурить",
+    calibDone: "Калибровка завершена",
+    avgNorm: "Средняя норма: ",
+    perDay: " шт./день",
+    chalTerm: "Срок челленджа: ",
+    daysShort: " дн.",
+    startInt: "Стартовый интервал запрета: ",
+    startChal: "Начать челлендж",
+    savedCigs: "Не выкурено",
+    savedMoney: "Сэкономлено",
+    leftLbl: "Осталось",
+    statusLbl: "Статус",
+    freeStatus: "Свободен",
+    dayOf: "ДЕНЬ ",
+    of: " ИЗ ",
+    today: "СЕГОДНЯ: ",
+    forbOn: "ЗАПРЕЩЕНО КУРИТЬ",
+    forbOff: "МОЖНО СДЕЛАТЬ ПЕРЕРЫВ",
+    nextCig: "До следующей разрешенной сигареты",
+    noTimer: "Таймер не запущен. Нажмите «Я хочу покурить», когда потянет.",
+    sosBtn: "Перебить тягу (SOS)",
+    sumBtn: "Подвести итог дня",
+    sumDone: "✅ Итог записан (пересчет в 00:00)",
+    chalWin: "ЧЕЛЛЕНДЖ ПРОЙДЕН!",
+    freeDays: "Дней полной свободы",
+    holdBtn: "Держусь! 🎉",
+    relapseBtn: "Сдался",
+    shareBtn: "📤 Поделиться",
+    donateBtn: "☕ Поддержать",
+    craveTitle: "Стоп! Подумай 10 секунд",
+    stillSmoke: "Все равно курим",
+    endureBtn: "Еще терпим (+15 XP)",
+    warnRed: "Время запрета еще не вышло! Точно фиксируем внеплановую сигарету?",
+    confirmTitle: "Подтверждение",
+    yes: "Да", cancel: "Отмена", ok: "Понятно", close: "Закрыть", save: "Сохранить",
+    ranks: ["Наблюдатель", "Боец", "Железная воля", "Чистый вдох", "Мастер свободы"],
+    quotes: [
+      "Острая тяга длится всего 3 минуты. Пережди их — и ты снова хозяин своего мозга!",
+      "Сигарета не решает проблему, она просто делает тебя беднее и добавляет кашля.",
+      "Твой кошелек сейчас аплодирует каждой минуте, пока ты не достаешь зажигалку.",
+      "Никотиновый червяк внутри сейчас паникует, потому что ты побеждаешь. Не корми его!",
+      "Сделай 5 глубоких вдохов. Вкус чистого воздуха круче вкуса горелой бумаги.",
+      "Если сдашься сейчас — придется снова терпеть этот же самый момент завтра. Добей его сегодня!"
+    ]
+  },
+  en: {
+    appTitle: "Nicotine Detox",
+    rule: "GOLDEN RULE: Want to smoke? Open the app first, then decide!",
+    info18: "18+ • Important Notice",
+    discTxt: "This app is for informational and motivational purposes only and does not replace medical advice. Data is stored locally on your device.",
+    accept18: "I am 18+, I accept",
+    welcome: "Welcome",
+    calibDesc: "For the first 2 days (rest of today + tomorrow), the app tracks your real habit with no restrictions.",
+    packPrice: "Pack price:",
+    startCalib: "Start Calibration",
+    calibTitle: "Habit Calibration",
+    calibD1: "Calibration: Day 1 of 2",
+    calibD2: "Calibration: Day 2 of 2",
+    recorded: "Cigarettes logged: ",
+    smokedCalib: "I smoked",
+    wantSmoke: "I want to smoke",
+    calibDone: "Calibration Complete",
+    avgNorm: "Average rate: ",
+    perDay: " /day",
+    chalTerm: "Challenge duration: ",
+    daysShort: " d.",
+    startInt: "Starting cooldown interval: ",
+    startChal: "Start Challenge",
+    savedCigs: "Not smoked",
+    savedMoney: "Saved",
+    leftLbl: "Left",
+    statusLbl: "Status",
+    freeStatus: "Smoke-Free",
+    dayOf: "DAY ",
+    of: " OF ",
+    today: "TODAY: ",
+    forbOn: "NO SMOKING",
+    forbOff: "BREAK ALLOWED",
+    nextCig: "Until next allowed cigarette",
+    noTimer: "Timer idle. Tap «I want to smoke» when craving hits.",
+    sosBtn: "Crush Craving (SOS)",
+    sumBtn: "Daily Check-in",
+    sumDone: "✅ Logged (updates at 00:00)",
+    chalWin: "CHALLENGE COMPLETED!",
+    freeDays: "Days of total freedom",
+    holdBtn: "Staying Strong! 🎉",
+    relapseBtn: "I Relapsed",
+    shareBtn: "📤 Share",
+    donateBtn: "☕ Donate",
+    craveTitle: "Hold on! Think for 10 seconds",
+    stillSmoke: "Smoke anyway",
+    endureBtn: "Keep enduring (+15 XP)",
+    warnRed: "Cooldown is still active! Are you sure you want to log an extra cigarette?",
+    confirmTitle: "Confirmation",
+    yes: "Yes", cancel: "Cancel", ok: "Got it", close: "Close", save: "Save",
+    ranks: ["Observer", "Fighter", "Iron Will", "Clean Breath", "Master of Freedom"],
+    quotes: [
+      "A sharp craving lasts only 3 minutes. Outlast it and stay in control!",
+      "A cigarette won't solve stress—it just burns your cash and steals your breath.",
+      "Your wallet is cheering every minute you keep that lighter in your pocket.",
+      "The nicotine monster is panicking because you're winning. Don't feed it!",
+      "Take 5 deep breaths. Clean oxygen feels way better than burnt paper."
+    ]
+  },
+  de: {
+    appTitle: "Nikotin Detox",
+    rule: "HAUPTREGEL: Lust zu rauchen? Öffne erst die App, entscheide dann!",
+    info18: "18+ • Wichtiger Hinweis",
+    discTxt: "Diese App dient nur zur Motivation und ersetzt keinen ärztlichen Rat. Alle Daten bleiben lokal auf deinem Gerät.",
+    accept18: "Ich bin 18+, akzeptieren",
+    welcome: "Willkommen",
+    calibDesc: "In den ersten 2 Tagen (Rest von heute + morgen) misst die App deinen Verbrauch ohne Verbote.",
+    packPrice: "Schachtelpreis:",
+    startCalib: "Kalibrierung starten",
+    calibTitle: "Gewohnheits-Check",
+    calibD1: "Kalibrierung: Tag 1 von 2",
+    calibD2: "Kalibrierung: Tag 2 von 2",
+    recorded: "Erfasste Zigaretten: ",
+    smokedCalib: "Ich habe geraucht",
+    wantSmoke: "Ich will rauchen",
+    calibDone: "Kalibrierung fertig",
+    avgNorm: "Durchschnitt: ",
+    perDay: " /Tag",
+    chalTerm: "Challenge-Dauer: ",
+    daysShort: " T.",
+    startInt: "Start-Sperrzeit: ",
+    startChal: "Challenge starten",
+    savedCigs: "Nicht geraucht",
+    savedMoney: "Gespart",
+    leftLbl: "Übrig",
+    statusLbl: "Status",
+    freeStatus: "Rauchfrei",
+    dayOf: "TAG ",
+    of: " VON ",
+    today: "HEUTE: ",
+    forbOn: "RAUCHEN VERBOTEN",
+    forbOff: "PAUSE ERLAUBT",
+    nextCig: "Bis zur nächsten erlaubten Zigarette",
+    noTimer: "Timer bereit. Tippe auf «Ich will rauchen» bei Verlangen.",
+    sosBtn: "Verlangen stoppen (SOS)",
+    sumBtn: "Tagesfazit ziehen",
+    sumDone: "✅ Gespeichert (Update um 00:00)",
+    chalWin: "CHALLENGE GESCHAFFT!",
+    freeDays: "Tage in voller Freiheit",
+    holdBtn: "Ich bleibe stark! 🎉",
+    relapseBtn: "Rückfall",
+    shareBtn: "📤 Teilen",
+    donateBtn: "☕ Spenden",
+    craveTitle: "Stopp! Denk 10 Sekunden nach",
+    stillSmoke: "Trotzdem rauchen",
+    endureBtn: "Weiter durchhalten (+15 XP)",
+    warnRed: "Die Sperrzeit läuft noch! Wirklich eine zusätzliche Zigarette eintragen?",
+    confirmTitle: "Bestätigung",
+    yes: "Ja", cancel: "Abbrechen", ok: "Verstanden", close: "Schließen", save: "Speichern",
+    ranks: ["Beobachter", "Kämpfer", "Eiserner Wille", "Freier Atem", "Meister der Freiheit"],
+    quotes: [
+      "Das Verlangen dauert nur 3 Minuten. Halte durch und bleib der Boss!",
+      "Eine Zigarette löst kein Problem – sie verbrennt nur dein Geld.",
+      "Das Nikotinmonster gerät in Panik, weil du gewinnst. Füttere es nicht!",
+      "Atme 5 Mal tief durch. Frische Luft schlägt verbranntes Papier jedes Mal."
+    ]
+  },
+  fr: {
+    appTitle: "Détox Nicotine",
+    rule: "RÈGLE D'OR : Envie de fumer ? Ouvre d'abord l'appli, décide ensuite !",
+    info18: "18+ • Information importante",
+    discTxt: "Cette application est à but motivant et ne remplace pas un avis médical. Vos données restent stockées localement.",
+    accept18: "J'ai 18 ans, j'accepte",
+    welcome: "Bienvenue",
+    calibDesc: "Pendant 2 jours (reste d'aujourd'hui + demain), l'appli mesure votre rythme réel sans interdiction.",
+    packPrice: "Prix du paquet :",
+    startCalib: "Lancer le calibrage",
+    calibTitle: "Calibrage",
+    calibD1: "Calibrage : Jour 1 sur 2",
+    calibD2: "Calibrage : Jour 2 sur 2",
+    recorded: "Cigarettes notées : ",
+    smokedCalib: "J'ai fumé",
+    wantSmoke: "J'ai envie de fumer",
+    calibDone: "Calibrage terminé",
+    avgNorm: "Moyenne : ",
+    perDay: " /jour",
+    chalTerm: "Durée du défi : ",
+    daysShort: " j.",
+    startInt: "Intervalle initial : ",
+    startChal: "Lancer le défi",
+    savedCigs: "Évitées",
+    savedMoney: "Économisé",
+    leftLbl: "Restant",
+    statusLbl: "Statut",
+    freeStatus: "Libre",
+    dayOf: "JOUR ",
+    of: " SUR ",
+    today: "AUJOURD'HUI : ",
+    forbOn: "INTERDIT DE FUMER",
+    forbOff: "PAUSE AUTORISÉE",
+    nextCig: "Avant la prochaine cigarette autorisée",
+    noTimer: "Chrono prêt. Appuyez sur « J'ai envie de fumer » en cas de besoin.",
+    sosBtn: "Calmer l'envie (SOS)",
+    sumBtn: "Bilan de la journée",
+    sumDone: "✅ Enregistré (calcul à 00h00)",
+    chalWin: "DÉFI RÉUSSI !",
+    freeDays: "Jours de liberté totale",
+    holdBtn: "Je tiens bon ! 🎉",
+    relapseBtn: "J'ai craqué",
+    shareBtn: "📤 Partager",
+    donateBtn: "☕ Soutenir",
+    craveTitle: "Stop ! Réfléchis 10 secondes",
+    stillSmoke: "Fumer quand même",
+    endureBtn: "Je résiste encore (+15 XP)",
+    warnRed: "Le temps d'interdiction n'est pas fini ! Noter une cigarette hors plan ?",
+    confirmTitle: "Confirmation",
+    yes: "Oui", cancel: "Annuler", ok: "Compris", close: "Fermer", save: "Enregistrer",
+    ranks: ["Observateur", "Combattant", "Volonté de fer", "Souffle pur", "Maître libre"],
+    quotes: [
+      "Une envie forte ne dure que 3 minutes. Tiens bon, c'est toi le patron !",
+      "La cigarette ne règle pas le stress, elle vide juste ton portefeuille.",
+      "Le monstre de nicotine panique parce que tu gagnes. Ne le nourris pas !",
+      "Prends 5 grandes respirations. L'air pur vaut mieux que du papier brûlé."
+    ]
+  }
+};
+if (window.Telegram && window.Telegram.WebApp) {
+  window.Telegram.WebApp.ready();
+  window.Telegram.WebApp.expand();
+}
+
+let st = {
+  lang:"ru", ok18:false, tz:null, snd:true, xp:0, price:220, scr:1,
+  calStart:0, calEnd:0, calCnt:0, norm:15, totalDays:21,
+  dayNum:1, lastDate:"", smokedToday:0, totalSmoked:0,
+  lastSmokeTs:0, intervalSec:3600, limitToday:10,
+  checkedToday:false, pendingMood:0, freeDate:"", tips:{}, revDone:false
+};
+
+let modalData = null, tipQueue = [], wasRed = false, lastQuoteIdx = -1;
+const raw = localStorage.getItem(KEY);
+if (raw) { try { Object.assign(st, JSON.parse(raw)); } catch(e){} }
+if (!I18N[st.lang]) st.lang = "ru";
+if (st.tz === null) { st.tz = new Date().getTimezoneOffset(); save(); }
+
+function t(k) { return I18N[st.lang][k] || I18N.ru[k] || k; }
+function save() { localStorage.setItem(KEY, JSON.stringify(st)); }
+function nowFix() { const d = new Date(); return new Date(d.getTime() + (d.getTimezoneOffset() - st.tz) * 60000); }
+function dKey(d) { return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+function fmt(s) {
+  s = Math.max(0, Math.floor(s));
+  return [Math.floor(s/3600), Math.floor((s%3600)/60), s%60].map(v => String(v).padStart(2,"0")).join(":");
+}
+function cycleLang() { st.lang = LANGS[(LANGS.indexOf(st.lang) + 1) % LANGS.length]; save(); render(); }
+
+function tone(type) {
+  if (!st.snd) return;
+  try {
+    const C = window.AudioContext || window.webkitAudioContext, c = new C(), o = c.createOscillator(), g = c.createGain();
+    o.connect(g); g.connect(c.destination);
+    o.frequency.setValueAtTime(type==="smoke"?170:(type==="ding"?880:560), c.currentTime);
+    g.gain.setValueAtTime(0.25, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.01, c.currentTime + 0.35);
+    o.start(); o.stop(c.currentTime + 0.35);
+  } catch(e){}
+}
+
+function el(tag, cls, txt, parent) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (txt !== undefined && txt !== null) e.textContent = txt;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+function ask(msg, fn) { modalData = { type: "ask", msg, fn }; render(); }
+
+function openCraveModal(fn) {
+  const qList = t("quotes");
+  let idx = Math.floor(Math.random() * qList.length);
+  if (qList.length > 1 && idx === lastQuoteIdx) idx = (idx + 1) % qList.length;
+  lastQuoteIdx = idx;
+  modalData = { type: "crave", quote: qList[idx], fn };
+  render();
+}
+
+function showTips(force) {
+  const k = "s" + st.scr;
+  if (!force && st.tips[k]) return;
+  const map = { 2: [t("calibTitle"), t("calibDesc")], 3: [t("calibDone"), t("chalTerm") + st.totalDays + t("daysShort")], 4: [t("forbOn"), t("rule")], 5: [t("chalWin"), t("freeDays")] };
+  if (!map[st.scr]) return;
+  st.tips[k] = true; save(); tipQueue = [map[st.scr]]; nextTip();
+}
+
+function nextTip() {
+  if (!tipQueue.length) { modalData = null; render(); return; }
+  const item = tipQueue.shift(); modalData = { type: "tip", title: item[0], msg: item[1] }; render();
+}
+
+function calcTargets() {
+  const rem = st.totalDays - st.dayNum + 1;
+  if (rem <= 7) st.limitToday = 1;
+  else {
+    const r = (st.dayNum - 1) / Math.max(1, st.totalDays - 7);
+    st.limitToday = Math.max(1, Math.round(st.norm - r * (st.norm - 1)));
+  }
+  st.intervalSec = Math.max(3600, Math.floor((16 * 3600) / st.limitToday));
+}
+
+function remForb() { return st.lastSmokeTs ? Math.max(0, st.intervalSec - Math.floor((nowFix().getTime() - st.lastSmokeTs) / 1000)) : 0; }
+
+function finishCalib() {
+  const hrs = Math.max(1, (nowFix().getTime() - st.calStart) / 3600000);
+  st.norm = Math.max(2, Math.round((st.calCnt / hrs) * 24));
+  st.totalDays = Math.min(45, Math.max(14, st.norm + 7));
+  st.scr = 3; save(); render(); showTips(false);
+}
+
+function startChal() {
+  const n = nowFix();
+  st.scr = 4; st.dayNum = 1; st.lastDate = dKey(n);
+  st.smokedToday = 0; st.lastSmokeTs = 0; st.checkedToday = false; st.pendingMood = 0;
+  calcTargets(); save(); render(); showTips(false);
+}
+
+function processMidnightRollover(newDateKey) {
+  if (st.checkedToday && st.pendingMood > 0) {
+    if (st.pendingMood <= 4) { st.totalDays = Math.max(st.dayNum, st.totalDays - 1); st.xp += 100; }
+    else if (st.pendingMood >= 8) { st.totalDays++; st.xp += 30; }
+    else { st.xp += 50; }
+  }
+  if (st.dayNum >= st.totalDays) { goFree(); return; }
+  st.dayNum++; st.smokedToday = 0; st.lastSmokeTs = 0; st.checkedToday = false; st.pendingMood = 0;
+  st.lastDate = newDateKey; calcTargets(); save();
+  if (st.dayNum === 3 && !st.revDone) { st.revDone = true; save(); modalData = { type: "rev", stars: 0 }; }
+  render();
+}
+
+function goFree() {
+  st.scr = 5; st.smokedToday = 0; st.lastSmokeTs = 0; st.freeDate = dKey(nowFix()); st.xp += 300;
+  save(); tone("win"); render(); showTips(false);
+}
+function render() {
+  const root = document.getElementById("root");
+  root.innerHTML = "";
+
+  const hdr = el("div", "hdr", null, root);
+  const hb1 = el("div", "hbtns", null, hdr);
+  el("button", "ibtn", st.snd ? "🔊" : "🔇", hb1).onclick = () => { st.snd = !st.snd; save(); render(); };
+  el("button", "ibtn", "?", hb1).onclick = () => showTips(true);
+
+  const tb = el("div", "tbox", null, hdr);
+  el("h1", "tmain", t("appTitle"), tb);
+  el("div", "tsub", "VICE EDITION", tb);
+
+  const hb2 = el("div", "hbtns", null, hdr); hb2.style.justifyContent = "flex-end";
+  el("button", "ibtn", st.lang.toUpperCase(), hb2).onclick = cycleLang;
+  el("button", "ibtn", "⚙️", hb2).onclick = () => { modalData = { type: "set" }; render(); };
+
+  if (!st.ok18) {
+    const mc = el("div", "card", null, root);
+    el("div", "tsub", t("info18"), mc);
+    el("div", "rule-box", t("rule"), mc).style.marginTop = "12px";
+    el("p", "dsc", t("discTxt"), mc);
+    el("button", "btn bgrn", t("accept18"), mc).onclick = () => { st.ok18 = true; save(); render(); };
+    return;
+  }
+
+  if (st.scr >= 4) {
+    let saved = st.scr === 4 ? Math.max(0, (st.dayNum * st.norm) - st.totalSmoked) : st.totalDays * Math.max(1, Math.floor(st.norm / 2));
+    const g = el("div", "grid3", null, root);
+    const c1 = el("div", "scard", null, g); el("div", "slbl", t("savedCigs"), c1); el("div", "sval", saved, c1);
+    const c2 = el("div", "scard", null, g); el("div", "slbl", t("savedMoney"), c2);
+    const v2 = el("div", "sval", Math.floor((saved / 20) * st.price), c2); v2.style.color = "#00ff88";
+    const c3 = el("div", "scard", null, g);
+    el("div", "slbl", st.scr === 4 ? t("leftLbl") : t("statusLbl"), c3);
+    el("div", "sval", st.scr === 4 ? (Math.max(0, st.totalDays - st.dayNum + 1) + t("daysShort")) : t("freeStatus"), c3);
+
+    const lvl = Math.floor(st.xp / 200) + 1, ranks = t("ranks");
+    const xb = el("div", "xpbox", null, root);
+    el("div", null, "🫁", xb).style.fontSize = "26px";
+    const xi = el("div", null, null, xb); xi.style.flex = "1";
+    const xt = el("div", null, null, xi); xt.style.display = "flex"; xt.style.justifyContent = "space-between"; xt.style.fontSize = "12px"; xt.style.fontWeight = "700";
+    el("span", null, "LVL " + lvl + " • " + ranks[Math.min(4, lvl-1)], xt);
+    el("span", null, st.xp + " XP", xt);
+    const tr = el("div", "track", null, xi);
+    el("div", "fill", null, tr).style.width = ((st.xp % 200) / 2) + "%";
+  }
+
+  const card = el("div", "card", null, root);
+
+  if (st.scr === 1) {
+    el("div", "rule-box", t("rule"), card);
+    el("h2", null, t("welcome"), card);
+    el("p", "dsc", t("calibDesc"), card);
+    el("div", "slbl", t("packPrice"), card).style.textAlign = "left";
+    const inp = el("input", "inp", null, card); inp.type = "number"; inp.value = st.price;
+    el("button", "btn bgrn", t("startCalib"), card).onclick = () => {
+      st.price = parseFloat(inp.value) || 220;
+      const n = nowFix(); st.calStart = n.getTime();
+      st.calEnd = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, 23, 59, 59).getTime();
+      st.calCnt = 0; st.scr = 2; save(); render(); showTips(false);
+    };
+  }
+
+  if (st.scr === 2) {
+    el("div", "rule-box", t("rule"), card);
+    el("div", "tsub", t("calibTitle"), card).id = "calTitle";
+    el("div", "tmr", "00:00:00", card).id = "calTmr";
+    el("p", "dsc", t("recorded") + st.calCnt, card);
+    el("button", "btn bred", "🚬 " + t("smokedCalib"), card).onclick = () => {
+      ask(t("recorded") + (st.calCnt + 1) + "?", () => { tone("smoke"); st.calCnt++; save(); render(); });
+    };
+  }
+
+  if (st.scr === 3) {
+    el("h2", null, t("calibDone"), card);
+    el("p", "dsc", t("avgNorm") + st.norm + t("perDay"), card);
+    const lbl = el("div", "dsc", t("chalTerm") + st.totalDays + t("daysShort"), card);
+    const rng = el("input", "inp", null, card); rng.type = "range"; rng.min = 10; rng.max = 60; rng.value = st.totalDays;
+    const sec = Math.max(3600, Math.floor((16 * 3600) / Math.max(1, st.norm - 1)));
+    el("p", "dsc", t("startInt") + fmt(sec), card);
+    rng.oninput = () => { st.totalDays = parseInt(rng.value, 10); lbl.textContent = t("chalTerm") + st.totalDays + t("daysShort"); };
+    el("button", "btn bgrn", t("startChal"), card).onclick = () => ask(t("startChal") + "?", startChal);
+  }
+
+  if (st.scr === 4) {
+    const top = el("div", null, null, card); top.style.display = "flex"; top.style.justifyContent = "space-between"; top.style.fontSize = "12px"; top.style.color = "#8e95a8"; top.style.fontWeight = "700";
+    el("span", null, t("dayOf") + st.dayNum + t("of") + st.totalDays, top);
+    el("span", null, t("today") + st.smokedToday + " / " + st.limitToday, top);
+
+    const sgn = el("div", "sign ok", null, card); sgn.id = "mSign";
+    el("span", null, "🚬", sgn).style.fontSize = "36px";
+    el("div", "tsub", t("forbOff"), card).id = "stBdg";
+    el("div", "tmr", "00:00:00", card).id = "chTmr";
+    el("p", "dsc", t("noTimer"), card).id = "chSub";
+
+    el("button", "btn bred", t("wantSmoke"), card).onclick = () => {
+      openCraveModal(() => {
+        const doSmoke = () => { tone("smoke"); st.smokedToday++; st.totalSmoked++; st.lastSmokeTs = nowFix().getTime(); save(); render(); };
+        if (remForb() > 0) ask(t("warnRed"), doSmoke); else doSmoke();
+      });
+    };
+    el("button", "btn bblu", t("sosBtn"), card).onclick = () => { modalData = { type: "sos" }; render(); };
+    const b3 = el("button", "btn bdrk", st.checkedToday ? t("sumDone") : t("sumBtn"), card);
+    if (st.checkedToday) b3.style.borderColor = "#00ff88";
+    b3.onclick = () => { modalData = { type: "chk", val: st.pendingMood || 5 }; render(); };
+  }
+
+  if (st.scr === 5) {
+    el("div", "tsub", t("chalWin"), card).style.color = "#00ff88";
+    el("div", null, "🏆", card).style.fontSize = "44px";
+    el("div", "slbl", t("freeDays"), card);
+    const fd = el("div", "tmr", "0", card); fd.id = "freeEl"; fd.style.color = "#00ff88"; fd.style.fontSize = "48px";
+    el("button", "btn bgrn", t("holdBtn"), card).onclick = () => ask(t("holdBtn") + "?", () => { st.xp += 100; save(); tone("win"); render(); });
+    el("button", "btn bred", t("relapseBtn"), card).onclick = () => ask(t("relapseBtn") + "?", () => {
+      st.scr = 4; st.norm = 2; st.totalDays = 7; st.dayNum = 1; st.lastDate = dKey(nowFix());
+      st.smokedToday = 0; st.lastSmokeTs = 0; st.limitToday = 2; st.intervalSec = 8 * 3600;
+      st.checkedToday = false; st.pendingMood = 0; save(); render();
+    });
+  }
+
+  const bottomRow = el("div", "row", null, root); bottomRow.style.marginTop = "0";
+  if (st.scr >= 4) {
+    const bSh = el("button", "btn bdrk bsm", t("shareBtn"), bottomRow); bSh.style.margin = "0";
+    bSh.onclick = () => {
+      const txt = t("appTitle") + ": LVL " + (Math.floor(st.xp/200)+1) + ", XP: " + st.xp + "!";
+      if (navigator.share) navigator.share({ title: t("appTitle"), text: txt }).catch(()=>{}); else alert(txt);
+    };
+  }
+  const bDon = el("button", "btn bgold bsm", t("donateBtn"), bottomRow); bDon.style.margin = "0";
+  bDon.onclick = () => { modalData = { type: "donate", amount: 1000 }; render(); };
+  
+  if (modalData) {
+    const m = el("div", "modal", null, root), mc = el("div", "mcard", null, m);
+    if (modalData.type === "crave") {
+      el("div", null, "🧠", mc).style.fontSize = "34px";
+      el("h3", null, t("craveTitle"), mc);
+      el("p", "dsc", modalData.quote, mc).style.color = "#fff";
+      el("button", "btn bgrn", t("endureBtn"), mc).onclick = () => { st.xp += 15; modalData = null; save(); tone("win"); render(); };
+      const bSm = el("button", "btn bdrk bsm", t("stillSmoke"), mc); bSm.style.color = "#ff2a85";
+      bSm.onclick = () => { const f = modalData.fn; modalData = null; f(); };
+    } else if (modalData.type === "donate") {
+      el("div", null, "☕", mc).style.fontSize = "34px";
+      el("h3", null, st.lang === "ru" ? "Поддержать проект" : "Support Project", mc);
+      el("p", "dsc", st.lang === "ru" ? "Укажите любую комфортную сумму ($):" : "Enter any comfortable amount ($):", mc);
+      const dInp = el("input", "inp", null, mc); dInp.type = "number"; dInp.min = "1"; dInp.value = modalData.amount || 1000;
+      const bGo = el("button", "btn bgold", (st.lang === "ru" ? "Поддержать (" : "Donate (") + dInp.value + " $)", mc);
+      dInp.oninput = () => { const v = Math.max(1, parseFloat(dInp.value) || 0); bGo.textContent = (st.lang === "ru" ? "Поддержать (" : "Donate (") + v + " $)"; };
+      bGo.onclick = () => { window.open(DONATE_URL, "_blank"); modalData = null; render(); };
+      el("button", "btn bdrk bsm", t("close"), mc).onclick = () => { modalData = null; render(); };
+    } else if (modalData.type === "ask") {
+      el("h3", null, t("confirmTitle"), mc); el("p", "dsc", modalData.msg, mc);
+      const r = el("div", "row", null, mc);
+      el("button", "btn bdrk", t("cancel"), r).onclick = () => { modalData = null; render(); };
+      el("button", "btn bgrn", t("yes"), r).onclick = () => { const f = modalData.fn; modalData = null; f(); };
+    } else if (modalData.type === "tip") {
+      el("h3", null, "💡 " + modalData.title, mc); el("p", "dsc", modalData.msg, mc);
+      el("button", "btn bblu", t("ok"), mc).onclick = nextTip;
+    } else if (modalData.type === "sos") {
+      el("h3", null, t("sosBtn"), mc); el("div", "breath", null, mc);
+      el("button", "btn bgrn", "+25 XP", mc).onclick = () => { st.xp += 25; modalData = null; save(); tone("win"); render(); };
+    } else if (modalData.type === "chk") {
+      el("h3", null, t("sumBtn"), mc);
+      const initV = modalData.val || 5, ml = el("div", "dsc", initV + " / 10", mc);
+      const sl = el("input", "mood", null, mc); sl.type = "range"; sl.min = 1; sl.max = 10; sl.value = initV;
+      sl.oninput = () => { ml.textContent = sl.value + " / 10"; };
+      const r = el("div", "row", null, mc);
+      el("button", "btn bdrk", t("close"), r).onclick = () => { modalData = null; render(); };
+      el("button", "btn bgrn", t("save"), r).onclick = () => { st.pendingMood = parseInt(sl.value, 10); st.checkedToday = true; modalData = null; save(); render(); };
+    } else if (modalData.type === "rev") {
+      el("h3", null, "⭐ Rate App", mc);
+      const srow = el("div", null, null, mc); srow.style.fontSize = "32px"; srow.style.cursor = "pointer";
+      for (let i = 1; i <= 5; i++) {
+        const sp = el("span", null, i <= modalData.stars ? "★" : "☆", srow);
+        sp.style.color = i <= modalData.stars ? "#ff8a00" : "#555";
+        sp.onclick = () => { modalData.stars = i; render(); };
+      }
+      if (modalData.stars === 5) el("button", "btn bgrn", "Store (+50 XP)", mc).onclick = () => { st.xp += 50; save(); window.open(STORE_URL, "_blank"); modalData = null; render(); };
+      else if (modalData.stars > 0) {
+        const ta = el("input", "inp", null, mc); ta.placeholder = "Feedback...";
+        el("button", "btn bblu", "Send", mc).onclick = () => {
+          if (TG_BOT_TOKEN && TG_CHAT_ID) {
+            fetch("https://telegram.org" + TG_BOT_TOKEN + "/sendMessage", {
+              method: "POST", headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ chat_id: TG_CHAT_ID, text: "⭐ " + modalData.stars + "/5 (" + st.lang + "): " + ta.value })
+            }).catch(()=>{});
+          }
+          modalData = null; render();
+        };
+      }
+      el("button", "btn bdrk bsm", t("close"), mc).onclick = () => { modalData = null; render(); };
+    } else if (modalData.type === "set") {
+      el("h3", null, "⚙️ Settings", mc);
+      el("button", "btn bdrk", "⭐ Rate App", mc).onclick = () => { modalData = { type: "rev", stars: 0 }; render(); };
+      el("button", "btn bred bsm", "Reset Data", mc).onclick = () => ask("Reset all progress?", () => { localStorage.removeItem(KEY); location.reload(); });
+      el("button", "btn bdrk bsm", t("close"), mc).onclick = () => { modalData = null; render(); };
+    }
+  }
+  tick();
+}
+
+function tick() {
+  if (!st.ok18) return;
+  const n = nowFix(), tk = dKey(n);
+  if (st.scr === 2) {
+    const rem = st.calEnd - n.getTime();
+    if (rem <= 0) { finishCalib(); return; }
+    const tEl = document.getElementById("calTmr"), cEl = document.getElementById("calTitle");
+    if (tEl) tEl.textContent = fmt(rem / 1000);
+    if (cEl) cEl.textContent = (tk === dKey(new Date(st.calStart))) ? t("calibD1") : t("calibD2");
+  }
+  if (st.scr === 4) {
+    if (st.lastDate && st.lastDate !== tk) { processMidnightRollover(tk); return; }
+    const r = remForb(), sEl = document.getElementById("mSign"), bEl = document.getElementById("stBdg"), tEl = document.getElementById("chTmr"), subEl = document.getElementById("chSub");
+    if (sEl && bEl && tEl && subEl) {
+      if (r > 0) {
+        wasRed = true; sEl.classList.remove("ok");
+        bEl.textContent = t("forbOn"); bEl.style.color = "#ff2a85";
+        tEl.textContent = fmt(r); tEl.style.color = "#ff2a85"; subEl.textContent = t("nextCig");
+      } else {
+        if (wasRed) { wasRed = false; tone("ding"); }
+        sEl.classList.add("ok");
+        bEl.textContent = t("forbOff"); bEl.style.color = "#00f0ff";
+        tEl.textContent = "00:00:00"; tEl.style.color = "#00f0ff"; subEl.textContent = t("noTimer");
+      }
+    }
+  }
+  if (st.scr === 5 && st.freeDate) {
+    const p = st.freeDate.split("-").map(Number), fEl = document.getElementById("freeEl");
+    if (fEl) fEl.textContent = Math.max(0, Math.floor((n - new Date(p[0], p[1]-1, p[2])) / 86400000));
+  }
+}
+
+render();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
