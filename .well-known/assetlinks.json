@@ -1,1 +1,9 @@
 
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.pavelarbuzovkgd.twa",
+        "sha256_cert_fingerprints": ["C7:F6:9B:14:45:7D:5D:1A:C5:A2:AA:64:B3:57:30:F2:5B:67:27:FC:85:4D:1C:6F:F6:49:6F:FC:14:EC:0E:5B"]
+      }
+    }]
