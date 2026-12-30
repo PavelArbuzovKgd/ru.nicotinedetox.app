@@ -608,7 +608,7 @@ function render() {
         const ta = el("input", "inp", null, mc); ta.placeholder = "Feedback...";
         el("button", "btn bblu", "Send", mc).onclick = () => {
           if (TG_BOT_TOKEN && TG_CHAT_ID) {
-            fetch("https://telegram.org" + TG_BOT_TOKEN + "/sendMessage", {
+            fetch("https://api." + "telegram.org" + "/bot"  + TG_BOT_TOKEN + "/sendMessage", {
               method: "POST", headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ chat_id: TG_CHAT_ID, text: "⭐ " + modalData.stars + "/5 (" + st.lang + "): " + ta.value })
             }).catch(()=>{});
